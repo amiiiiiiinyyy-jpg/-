@@ -1,0 +1,2468 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>معماری ارائه کارگاهی | راهنمای جامع کارگاه مبانی کتب دینی جدید</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & THEME VARIABLES (LIGHT & DARK)
+       ========================================================================== */
+    :root {
+      --bg-app: #f6f8fa;
+      --bg-surface: #ffffff;
+      --bg-surface-2: #f1f5f9;
+      --bg-elevated: #ffffff;
+      --border-color: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --primary-soft: rgba(15, 118, 110, 0.1);
+      --primary-border: rgba(15, 118, 110, 0.25);
+
+      --accent: #d97706;
+      --accent-soft: rgba(217, 119, 6, 0.12);
+      --accent-border: rgba(217, 119, 6, 0.3);
+
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.1);
+
+      --success: #16a34a;
+      --success-soft: rgba(22, 163, 74, 0.12);
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 12px 30px rgba(15, 23, 42, 0.12);
+
+      --sidebar-w: 290px;
+      --topbar-h: 62px;
+      --bottombar-h: 66px;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #0b1120;
+      --bg-surface: #131d33;
+      --bg-surface-2: #1a2744;
+      --bg-elevated: #17233c;
+      --border-color: #24324c;
+      --border-strong: #334566;
+
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --primary: #2dd4bf;
+      --primary-hover: #14b8a6;
+      --primary-soft: rgba(45, 212, 191, 0.12);
+      --primary-border: rgba(45, 212, 191, 0.3);
+
+      --accent: #fbbf24;
+      --accent-soft: rgba(251, 191, 36, 0.14);
+      --accent-border: rgba(251, 191, 36, 0.32);
+
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.14);
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.5);
+    }
+
+    /* ==========================================================================
+       2. BASE & RESET
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      font-family: 'Vazirmatn', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.75;
+      font-size: 15px;
+      overflow-x: hidden;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 99px;
+    }
+
+    /* ==========================================================================
+       3. APP SHELL LAYOUT (TOPBAR, RIGHT SIDEBAR, MAIN, BOTTOM BAR)
+       ========================================================================== */
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top App Bar */
+    .topbar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: var(--topbar-h);
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      z-index: 40;
+      box-shadow: var(--shadow-sm);
+      transition: background-color var(--transition), border-color var(--transition), right var(--transition);
+    }
+
+    .topbar-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      transition: all var(--transition);
+    }
+
+    .topbar-btn:hover, .topbar-btn:active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    .topbar-title-wrap {
+      text-align: center;
+      flex: 1;
+      padding: 0 10px;
+      overflow: hidden;
+    }
+
+    .topbar-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-subtitle {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Backdrop for Mobile Right Sidebar */
+    .sidebar-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition);
+    }
+
+    .sidebar-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* RIGHT SIDEBAR (Strictly anchored on RIGHT edge) */
+    .right-sidebar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      max-width: 86vw;
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border-color);
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color var(--transition);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .right-sidebar.open {
+      transform: translateX(0);
+    }
+
+    .sidebar-header {
+      padding: 18px 16px 14px;
+      border-bottom: 1px solid var(--border-color);
+      background: linear-gradient(135deg, var(--primary-soft), transparent);
+    }
+
+    .sidebar-brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #0d9488);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.3);
+    }
+
+    [data-theme="dark"] .brand-badge {
+      color: #0b1120;
+    }
+
+    .brand-text h2 {
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .brand-text p {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .sidebar-close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      background: var(--bg-surface-2);
+    }
+
+    .sidebar-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .spec-pill {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: right;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all var(--transition);
+    }
+
+    .nav-item:hover {
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .nav-item .nav-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-item .nav-label {
+      flex: 1;
+    }
+
+    .nav-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--bg-surface-2);
+      color: var(--text-muted);
+    }
+
+    .nav-item.active .nav-badge {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .nav-item.active .nav-badge {
+      color: #0b1120;
+    }
+
+    .sidebar-footer {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-surface-2);
+    }
+
+    .theme-switch-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      transition: all var(--transition);
+    }
+
+    .switch-track {
+      width: 44px;
+      height: 24px;
+      border-radius: 99px;
+      background: var(--border-strong);
+      position: relative;
+      transition: background var(--transition);
+    }
+
+    [data-theme="dark"] .switch-track {
+      background: var(--primary);
+    }
+
+    .switch-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      transition: transform var(--transition);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+
+    [data-theme="dark"] .switch-thumb {
+      transform: translateX(-20px);
+      background: #0b1120;
+    }
+
+    /* Main Content Area */
+    .main-content {
+      margin-top: var(--topbar-h);
+      margin-bottom: calc(var(--bottombar-h) + 16px);
+      padding: 16px 14px 28px;
+      width: 100%;
+      max-width: 960px;
+      margin-left: auto;
+      margin-right: auto;
+      transition: margin-right var(--transition);
+    }
+
+    /* Bottom Navigation Bar (Mobile Super-App) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      height: var(--bottombar-h);
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 38;
+      padding: 4px 6px;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    .bottom-nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-radius: 12px;
+      transition: all var(--transition);
+    }
+
+    .bottom-nav-btn.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Desktop Responsive Adaptation */
+    @media (min-width: 1024px) {
+      .right-sidebar {
+        transform: translateX(0);
+        box-shadow: none;
+      }
+      .sidebar-close-btn {
+        display: none;
+      }
+      .topbar {
+        right: var(--sidebar-w);
+      }
+      #hamburgerBtn {
+        display: none;
+      }
+      .main-content {
+        margin-right: var(--sidebar-w);
+        margin-left: auto;
+        margin-bottom: 30px;
+        max-width: calc(100% - var(--sidebar-w));
+        padding: 24px 32px 48px;
+      }
+      .main-inner {
+        max-width: 920px;
+        margin: 0 auto;
+      }
+      .bottom-nav {
+        display: none;
+      }
+    }
+
+    /* ==========================================================================
+       4. SHARED COMPONENTS (CARDS, BADGES, BUTTONS, TABS, ACCORDIONS)
+       ========================================================================== */
+    .section-view {
+      display: none;
+      animation: fadeSlideUp 0.28s ease-out;
+    }
+
+    .section-view.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      margin-bottom: 10px;
+    }
+
+    .section-kicker.amber {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 55%, #134e4a 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 28px rgba(15, 118, 110, 0.25);
+    }
+
+    [data-theme="dark"] .hero-card {
+      background: linear-gradient(135deg, #115e59 0%, #0f3f3c 60%, #0b2935 100%);
+      border: 1px solid rgba(45, 212, 191, 0.25);
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.22), transparent 70%);
+      top: -50px;
+      left: -40px;
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero-card h1 {
+      font-size: 1.32rem;
+      font-weight: 900;
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+
+    .hero-card p {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    [data-theme="dark"] .btn-primary {
+      color: #0b1120;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-amber {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    [data-theme="dark"] .btn-amber {
+      color: #0b1120;
+    }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-outline {
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stat-val {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .stat-sub {
+      font-size: 0.72rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .heading-md {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .text-muted {
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+    }
+
+    /* Filter Chips / Segmented Tabs */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .chip-btn {
+      min-height: 40px;
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+
+    .chip-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    [data-theme="dark"] .chip-btn.active {
+      color: #0b1120;
+    }
+
+    /* Segmented Toggle */
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-surface-2);
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
+      margin-bottom: 16px;
+      gap: 4px;
+    }
+
+    .segmented.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .seg-btn {
+      min-height: 42px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      padding: 8px 10px;
+      transition: all var(--transition);
+    }
+
+    .seg-btn.active {
+      background: var(--bg-surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Expandable / Accordion Cards */
+    .acc-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+      overflow: hidden;
+      transition: border-color var(--transition);
+    }
+
+    .acc-card.open {
+      border-color: var(--primary-border);
+    }
+
+    .acc-trigger {
+      width: 100%;
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: right;
+    }
+
+    .acc-chevron {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg-surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform var(--transition);
+    }
+
+    .acc-card.open .acc-chevron {
+      transform: rotate(180deg);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .acc-body {
+      display: none;
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--border-color);
+      padding-top: 14px;
+    }
+
+    .acc-card.open .acc-body {
+      display: block;
+    }
+
+    /* Score Bars */
+    .score-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+    }
+
+    .score-label {
+      width: 125px;
+      flex-shrink: 0;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .score-track {
+      flex: 1;
+      height: 8px;
+      background: var(--bg-surface-2);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .score-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+
+    .score-num {
+      width: 34px;
+      text-align: left;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    /* Trap Cards */
+    .trap-item {
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--bg-surface-2);
+      border-right: 4px solid var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .trap-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: var(--text-primary);
+    }
+
+    .trap-fix {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .trap-fix strong {
+      color: var(--primary);
+    }
+
+    /* Quick Nav Tiles */
+    .quick-tile {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: right;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all var(--transition);
+    }
+
+    .quick-tile:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .tile-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Timeline & Timer */
+    .timer-box {
+      background: linear-gradient(135deg, var(--bg-surface), var(--bg-surface-2));
+      border: 2px solid var(--primary-border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .timer-digits {
+      font-size: 2.6rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 2px;
+      color: var(--primary);
+      line-height: 1.2;
+      margin: 6px 0;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-surface-2);
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 12px 0;
+      border: 1px solid var(--border-color);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    .stage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Form Inputs for Planner */
+    .form-group {
+      margin-bottom: 10px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      font-size: 0.86rem;
+      color: var(--text-primary);
+      transition: border-color var(--transition);
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--bg-surface);
+    }
+
+    /* Stage Interactive SVG Map */
+    .stage-zone {
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .stage-zone:hover {
+      opacity: 0.9;
+    }
+    .stage-zone.active-zone {
+      stroke: var(--accent);
+      stroke-width: 3;
+    }
+
+    /* Checklist */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg-surface-2);
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .check-item.checked {
+      opacity: 0.72;
+      background: var(--success-soft);
+    }
+
+    .check-item.checked .check-text {
+      text-decoration: line-through;
+    }
+
+    .check-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      background: var(--bg-surface);
+      color: transparent;
+      transition: all 0.2s ease;
+    }
+
+    .check-item.checked .check-box {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    /* Callout boxes */
+    .callout {
+      padding: 14px;
+      border-radius: 12px;
+      margin: 10px 0;
+      font-size: 0.85rem;
+    }
+    .callout-danger {
+      background: var(--danger-soft);
+      border-right: 4px solid var(--danger);
+    }
+    .callout-success {
+      background: var(--success-soft);
+      border-right: 4px solid var(--success);
+    }
+    .callout-primary {
+      background: var(--primary-soft);
+      border-right: 4px solid var(--primary);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 82px;
+      left: 50%;
+      transform: translateX(-50%) translateY(24px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-lg);
+      white-space: nowrap;
+    }
+
+    [data-theme="dark"] .toast {
+      background: #f1f5f9;
+      color: #0b1120;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Bullet list clean */
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .clean-list li {
+      position: relative;
+      padding-right: 18px;
+    }
+
+    .clean-list li::before {
+      content: "•";
+      position: absolute;
+      right: 2px;
+      color: var(--primary);
+      font-weight: 900;
+      font-size: 1.1rem;
+      line-height: 1.4;
+    }
+
+    /* Comparison Table Wrapper */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      min-width: 520px;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: right;
+      border-bottom: 1px solid var(--border-color);
+    }
+    th {
+      background: var(--bg-surface-2);
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== TOP APP BAR ==================== -->
+    <header class="topbar">
+      <!-- Hamburger Button on the RIGHT (first in RTL flex) -->
+      <button id="hamburgerBtn" class="topbar-btn" aria-label="باز کردن منوی راست">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="topbar-title-wrap">
+        <div id="topbarTitle" class="topbar-title">داشبورد راهبردی کارگاه</div>
+        <div class="topbar-subtitle">تبیین مبانی، اصول و روش‌های کتب دینی جدید</div>
+      </div>
+
+      <!-- Quick Theme Toggle on the LEFT -->
+      <button id="topbarThemeBtn" class="topbar-btn" aria-label="تغییر تم روشن و تاریک">
+        <svg id="themeIconSun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg id="themeIconMoon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- ==================== SIDEBAR BACKDROP ==================== -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <!-- ==================== RIGHT SIDEBAR ==================== -->
+    <aside id="rightSidebar" class="right-sidebar" aria-label="منوی اصلی">
+      <div class="sidebar-header">
+        <div class="sidebar-brand-row">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="brand-badge">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+            </div>
+            <div class="brand-text">
+              <h2>معماری ارائه کارگاهی</h2>
+              <p>راهنمای جامع کارگاه مبانی کتب دینی جدید</p>
+            </div>
+          </div>
+          <button id="sidebarCloseBtn" class="sidebar-close-btn" aria-label="بستن منو">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="sidebar-pills">
+          <span class="spec-pill">۳ روز</span>
+          <span class="spec-pill">۶ جلسه ۹۰ دقیقه‌ای</span>
+          <span class="spec-pill">آمفی‌تئاتر</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <button class="nav-item active" data-target="sec-home" data-title="داشبورد راهبردی">
+          <span class="nav-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+          <span class="nav-label">۱. داشبورد راهبردی</span>
+          <span class="nav-badge">خانه</span>
+        </button>
+
+        <button class="nav-item" data-target="sec-formats" data-title="کالبدشکافی ۶ قالب مدرن">
+          <span class="nav-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span>
+          <span class="nav-label">۲. کالبدشکافی ۶ قالب مدرن</span>
+          <span class="nav-badge">۶ مدل</span>
+        </button>
+
+        <button class="nav-item" data-target="sec-selected" data-title="قالب منتخب طراح">
+          <span class="nav-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+          <span class="nav-label">۳. قالب منتخب طراح</span>
+          <span class="nav-badge">پیشنهاد</span>
+        </button>
+
+        <button class="nav-item" data-target="sec-pulse" data-title="ضربان ۹۰ دقیقه + تایمر">
+          <span class="nav-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+          <span class="nav-label">۴. ضربان ۹۰ دقیقه</span>
+          <span class="nav-badge">تایمر</span>
+        </button>
+
+        <button class="nav-item" data-target="sec-roadmap" data-title="نقشه راه ۳ روز و ۶ جلسه">
+          <span class="nav-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+          <span class="nav-label">۵. نقشه راه ۳ روز و ۶ جلسه</span>
+          <span class="nav-badge">برنامه‌ریز</span>
+        </button>
+
+        <button class="nav-item" data-target="sec-tools" data-title="فراتر از پاورپوینت">
+          <span class="nav-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+          <span class="nav-label">۶. فراتر از پاورپوینت</span>
+          <span class="nav-badge">ابزارها</span>
+        </button>
+
+        <button class="nav-item" data-target="sec-audience" data-title="مدیریت مخاطب تلفیقی">
+          <span class="nav-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <span class="nav-label">۷. مدیریت مخاطب تلفیقی</span>
+          <span class="nav-badge">۶ چالش</span>
+        </button>
+
+        <button class="nav-item" data-target="sec-checklist" data-title="چک‌لیست اجرای بی‌نقص">
+          <span class="nav-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+          <span class="nav-label">۸. چک‌لیست اجرای بی‌نقص</span>
+          <span class="nav-badge" id="sidebarCheckCount">۰٪</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="sidebarThemeBtn" class="theme-switch-btn" type="button">
+          <span id="sidebarThemeLabel">حالت تم روشن</span>
+          <span class="switch-track"><span class="switch-thumb"></span></span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="main-content">
+      <div class="main-inner">
+
+        <!-- ================================================================
+             SECTION 1: داشبورد راهبردی (خانه)
+             ================================================================ -->
+        <section id="sec-home" class="section-view active">
+          <div class="hero-card">
+            <div class="hero-badge">
+              <span>★ قالب منتخب طراح:</span>
+              <span>معماریِ مکاشفه‌ایِ معکوس روی بومِ زنده</span>
+            </div>
+            <h1>از «۱۵۰ اسلاید خطی» به «مکاشفه زنده در آمفی‌تئاتر»</h1>
+            <p>
+              مأموریت شما آموزش «روش تدریس» نیست؛ مأموریت شما <strong>انتقال جهان‌بینی، چرایی و معماری پشت‌صحنه</strong> انقلاب کتب دینی متوسطه اول (هفتم، هشتم و نهم) از مسیر آزمایشی ۱۴۰۱ تا اجرای سراسری است. این راهنما برای میخکوب کردن معلمان ۱ تا ۲۵ سال سابقه در ۶ جلسه ۹۰ دقیقه‌ای طراحی شده است.
+            </p>
+            <div class="hero-cta-row">
+              <button class="btn btn-amber" onclick="navigateTo('sec-selected')">مشاهده قالب منتخب و دمو</button>
+              <button class="btn btn-ghost-light" onclick="navigateTo('sec-formats')">مقایسه ۶ قالب جهانی</button>
+            </div>
+          </div>
+
+          <!-- Quick Specs -->
+          <div class="grid-2" style="margin-bottom:16px;">
+            <div class="stat-card">
+              <span class="stat-label">زمان کل کارگاه</span>
+              <span class="stat-val">۳ روز | ۶ جلسه ۹۰ دقیقه‌ای</span>
+              <span class="stat-sub">۹ ساعت طلایی (۴۵ دقیقه × ۱۲ بلوک)</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">ترکیب مخاطبان</span>
+              <span class="stat-val">تلفیقی (۱ تا ۲۵ سال سابقه)</span>
+              <span class="stat-sub">تازه‌کار مشتاق + پیشکسوت نقّاد</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">فضای برگزاری</span>
+              <span class="stat-val">سالن آمفی‌تئاتر</span>
+              <span class="stat-sub">صندلی ثابت | نیاز به تعامل بدون جابه‌جایی</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">معماری محتوا</span>
+              <span class="stat-val">عمودی: مبنا ← اصل ← روش</span>
+              <span class="stat-sub">جهش بزرگ از ساختار خطی قدیم</span>
+            </div>
+          </div>
+
+          <!-- 4 Hidden Traps -->
+          <div class="card">
+            <span class="section-kicker amber">هشدارهای راهبردی پیش از شروع</span>
+            <h2 class="heading-md">۴ تله پنهان این کارگاه و روش خنثی‌سازی آن‌ها</h2>
+
+            <div class="trap-item">
+              <div class="trap-title">۱. تله مقاومت پیشکسوت‌ها (سندرم «کتاب قبلی که خوب بود!»)</div>
+              <div class="trap-fix">
+                معلمی که ۲۰ سال با کتاب قبل تدریس کرده، تغییر را «نفی زحمات گذشته‌اش» تلقی می‌کند.
+                <strong>راه حل:</strong> هرگز کتاب قبل را تحقیر نکنید؛ آن را «پاسخ متناسب با نسل قبل» بدانید و کتاب جدید را «پاسخ به بحران‌های هویتی نسل امروز» معرفی کنید.
+              </div>
+            </div>
+
+            <div class="trap-item">
+              <div class="trap-title">۲. تله خمودگی آمفی‌تئاتر (صندلی راحت = ذهن خاموش)</div>
+              <div class="trap-fix">
+                در آمفی‌تئاتر، مخاطب ناخودآگاه در نقش «تماشاچی سینما» فرو می‌رود و بعد از ۱۵ دقیقه تمرکزش سقوط می‌کند.
+                <strong>راه حل:</strong> هر ۱۲ تا ۱۵ دقیقه یک «شوک شناختی» (رأی‌گیری با کارت رنگی یا گفت‌وگوی ۳ دقیقه‌ای با بغل‌دستی بدون بلند شدن از صندلی) تزریق کنید.
+              </div>
+            </div>
+
+            <div class="trap-item">
+              <div class="trap-title">۳. تله انتزاعی و فلسفی شدنِ مبانی</div>
+              <div class="trap-fix">
+                اگر «مبنا ← اصل ← روش» را مثل درس دانشگاهی تعریف کنید، معلمِ کفِ میدان احساس می‌کند حرف‌ها به درد کلاسش نمی‌خورد.
+                <strong>راه حل:</strong> همیشه از یک «صفحه واقعی از کتاب جدید» یا «شبهه واقعی دانش‌آموز» شروع کنید و بعد به عقب برگردید تا مبنا را کشف کنند.
+              </div>
+            </div>
+
+            <div class="trap-item" style="margin-bottom:0;">
+              <div class="trap-title">۴. تله لغزش به سمت آموزش «روش تدریس»</div>
+              <div class="trap-fix">
+                معلمان مدام می‌پرسند «خب سر کلاس دقیقاً چطوری درس بدیم؟». اگر وارد این زمین شوید، هدف کارگاه گم می‌شود.
+                <strong>راه حل:</strong> در ۱۰ دقیقه اول قرارداد ذهنی ببندید: «این ۳ روز قرار است <em>مهندس معمار کتاب</em> را بشناسید؛ وقتی چراییِ نقشه را بفهمید، خودتان بهترین روش تدریس را خلق می‌کنید.»
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Jump Tiles -->
+          <h3 class="heading-md">دسترسی سریع به بخش‌های اپلیکیشن</h3>
+          <div class="grid-2">
+            <button class="quick-tile" onclick="navigateTo('sec-pulse')">
+              <div class="tile-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:800;font-size:0.86rem;">تایمر و ضربان ۹۰ دقیقه</div>
+                <div style="font-size:0.74rem;color:var(--text-muted);">تمرین زمان‌بندی ۷ مرحله</div>
+              </div>
+            </button>
+
+            <button class="quick-tile" onclick="navigateTo('sec-roadmap')">
+              <div class="tile-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:800;font-size:0.86rem;">برنامه‌ریز ۶ جلسه</div>
+                <div style="font-size:0.74rem;color:var(--text-muted);">ثبت و ذخیره مبنا-اصل-روش</div>
+              </div>
+            </button>
+
+            <button class="quick-tile" onclick="navigateTo('sec-tools')">
+              <div class="tile-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:800;font-size:0.86rem;">جراحی ۱۵۰ اسلاید</div>
+                <div style="font-size:0.74rem;color:var(--text-muted);">ابزارهای آفلاین + صحنه</div>
+              </div>
+            </button>
+
+            <button class="quick-tile" onclick="navigateTo('sec-audience')">
+              <div class="tile-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:800;font-size:0.86rem;">بانک پاسخ به چالش‌ها</div>
+                <div style="font-size:0.74rem;color:var(--text-muted);">۶ اعتراض سخت سالن</div>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SECTION 2: کالبدشکافی ۶ قالب مدرن جهانی
+             ================================================================ -->
+        <section id="sec-formats" class="section-view">
+          <div class="card">
+            <span class="section-kicker">پژوهش‌محور | آموزش بزرگسالان و سالن‌های بزرگ</span>
+            <h2 class="heading-md">کالبدشکافی ۶ قالب مدرن و پربازده جهانی</h2>
+            <p class="text-muted">
+              این ۶ قالب، به‌روزترین استانداردهای بین‌المللی برای عبور از «پاورپوینتِ خواب‌آور» در کارگاه‌های حضوری هستند. با فیلتر زیر می‌توانید آن‌ها را بررسی کنید و روی هر کارت بزنید تا جزئیات کامل باز شود.
+            </p>
+          </div>
+
+          <div class="chip-row" id="formatFilters">
+            <button class="chip-btn active" data-filter="all">همه (۶ قالب)</button>
+            <button class="chip-btn" data-filter="amphitheater">بهترین برای آمفی‌تئاتر</button>
+            <button class="chip-btn" data-filter="interactive">تعاملی‌ترین</button>
+            <button class="chip-btn" data-filter="visual">بصری‌ترین</button>
+          </div>
+
+          <div id="formatsList"></div>
+
+          <!-- Comparison Matrix -->
+          <div class="card" style="margin-top:16px;">
+            <h3 class="heading-md">جدول مقایسه سریع ۶ قالب (امتیاز از ۱۰)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>نام قالب</th>
+                    <th>میخکوب‌کنندگی</th>
+                    <th>سازگاری آمفی‌تئاتر</th>
+                    <th>مهار پیشکسوت</th>
+                    <th>سهولت اجرا</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>۱. کالبدشکافی معکوس</strong></td>
+                    <td>۹.۵</td>
+                    <td>۹.۵</td>
+                    <td>۹.۵</td>
+                    <td>۸.۵</td>
+                  </tr>
+                  <tr>
+                    <td><strong>۲. آموزش همتا (مازور)</strong></td>
+                    <td>۹.۵</td>
+                    <td>۱۰</td>
+                    <td>۱۰</td>
+                    <td>۹</td>
+                  </tr>
+                  <tr>
+                    <td><strong>۳. بوم زنده زوم‌شونده</strong></td>
+                    <td>۹</td>
+                    <td>۹.۵</td>
+                    <td>۸.۵</td>
+                    <td>۸</td>
+                  </tr>
+                  <tr>
+                    <td><strong>۴. مدل 4C شارون بومن</strong></td>
+                    <td>۹</td>
+                    <td>۸.۵</td>
+                    <td>۸.۵</td>
+                    <td>۸</td>
+                  </tr>
+                  <tr>
+                    <td><strong>۵. ساختارهای رهایی‌بخش</strong></td>
+                    <td>۸.۵</td>
+                    <td>۹</td>
+                    <td>۹</td>
+                    <td>۹</td>
+                  </tr>
+                  <tr>
+                    <td><strong>۶. روایت سینمایی + ادعا-شاهد</strong></td>
+                    <td>۹</td>
+                    <td>۹.۵</td>
+                    <td>۸</td>
+                    <td>۸.۵</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SECTION 3: قالب منتخب طراح (مدل پیشنهادی نهایی)
+             ================================================================ -->
+        <section id="sec-selected" class="section-view">
+          <div class="hero-card">
+            <div class="hero-badge">🏆 انتخاب نهایی و مهندسی‌شده برای کارگاه شما</div>
+            <h1>قالب منتخب: «معماریِ مکاشفه‌ایِ معکوس روی بومِ زنده»</h1>
+            <p>
+              <strong>(The Forensic Blueprint Architecture)</strong><br />
+              ترکیب هوشمندانه ۴ موتور قدرتمند: <strong>کالبدشکافی معکوس</strong> + <strong>آموزش همتای آمفی‌تئاتری مازور</strong> + <strong>بوم بصری زوم‌شونده</strong> + <strong>ضربان ۱۲ دقیقه‌ای 4C</strong>.
+            </p>
+          </div>
+
+          <!-- 5 Pedagogical Reasons -->
+          <div class="card">
+            <h2 class="heading-md">چرا این قالب دقیقاً برای ۶ جلسه شما بی‌رقیب است؟</h2>
+            <ul class="clean-list">
+              <li><strong>هم‌تراز با ساختار جدید شما (مبنا ← اصل ← روش):</strong> روی «بوم زنده»، کل منظومه کتاب مثل یک کاخ معماری دیده می‌شود؛ هر بار روی یک ستون زوم می‌کنیم تا معلم پیوند عمودی مبنا تا روش را با چشم ببیند و در حافظه فضایی‌اش حک شود.</li>
+              <li><strong>مقاومت پیشکسوت‌ها را از درون ذوب می‌کند:</strong> چون با «سخنرانی و نصیحت» شروع نمی‌کنیم، بلکه با یک «تعارض واقعی از کلاس درس» و رأی‌گیری مخفی شروع می‌کنیم؛ معلم ۲۵ سال سابقه خودش در بحث با بغل‌دستی به ضرورت تغییر می‌رسد.</li>
+              <li><strong>مخصوص صندلی‌های ثابت آمفی‌تئاتر است:</strong> بدون نیاز به جابه‌جایی حتی یک صندلی، ۱۰۰٪ سالن را هر ۱۵ دقیقه یک‌بار به تفکر، رأی‌گیری و گفت‌وگوی دونفره وا می‌دارد.</li>
+              <li><strong>مرز «مبانی کتاب» و «روش تدریس» را دقیق نگه می‌دارد:</strong> تمرکز دائمی روی «چراییِ طراحی کتاب» (پشت‌صحنه تألیف) است، نه تکنیک‌های کلاس‌داری.</li>
+              <li><strong>تضمین عدم خستگی در ۹ ساعت:</strong> ریتم موجی (معما ← بحث ← مکاشفه ← زوم روی کتاب) اجازه نمی‌دهد ذهن مخاطب در هیچ‌کدام از ۶ جلسه به حالت خواب برود.</li>
+            </ul>
+          </div>
+
+          <!-- INTERACTIVE COMPARISON DEMO WITH USER'S EXACT EXAMPLE -->
+          <div class="card">
+            <span class="section-kicker amber">دموی زنده با مثال واقعی خودتان</span>
+            <h2 class="heading-md">مقایسه اجرا: «اضطرار بشر به دین ← جامعیت ← عدم اتکا به علوم غربی»</h2>
+            <p class="text-muted" style="margin-bottom:14px;">
+              بین دو تب زیر جابه‌جا شوید تا ببینید دقیقاً همین محتوای شما در روش قدیمی چطور مخاطب را خسته می‌کند و در قالب منتخب چطور سالن را میخکوب می‌کند:
+            </p>
+
+            <div class="segmented">
+              <button class="seg-btn active" id="demoBtnNew" onclick="switchDemo('new')">✨ روش منتخب (مکاشفه‌ای معکوس)</button>
+              <button class="seg-btn" id="demoBtnOld" onclick="switchDemo('old')">😴 روش قدیمی (۱۵۰ اسلاید خطی)</button>
+            </div>
+
+            <!-- Selected Method Demo -->
+            <div id="demoNewContent">
+              <div class="callout callout-success">
+                <strong>نتیجه در سالن:</strong> سکوتِ کامل از کنجکاوی، بحث داغ دونفره روی صندلی‌ها، و لحظه «آها! پس دلیلش این بوده!»
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">
+                <div class="trap-item" style="border-right-color:var(--primary);margin:0;">
+                  <div class="trap-title">گام ۱ | قلابِ معما و رأی‌گیری (دقیقه ۰ تا ۶)</div>
+                  <div class="trap-fix">
+                    روی پرده فقط یک جمله درشت می‌آید: <em>«دانش‌آموز پایه هشتم می‌پرسد: چرا برای اثبات فایده روزه یا نماز از پژوهش‌های دانشگاه هاروارد در کتاب نیاورده‌اید؟»</em><br />
+                    مدرس از سالن می‌خواهد با کارت رنگی رأی دهند: <strong>آیا آوردن یافته‌های علوم غربی برای توجیه احکام دینی در کتاب درسی کار درستی است؟</strong> (سبز: بله، جذاب است | قرمز: خیر، خطرناک است | زرد: بستگی دارد).
+                  </div>
+                </div>
+                <div class="trap-item" style="border-right-color:var(--accent);margin:0;">
+                  <div class="trap-title">گام ۲ | هم‌اندیشی همتا روی صندلی (دقیقه ۶ تا ۱۰)</div>
+                  <div class="trap-fix">
+                    سالن دوپاره می‌شود! مدرس می‌گوید: <em>«۳ دقیقه با همکار بغل‌دستی‌تان (ترجیحاً کسی که کارت هم‌رنگ شما ندارد) بحث کنید و او را قانع کنید.»</em> سالن منفجر از گفت‌وگوی علمی می‌شود. سپس رأی‌گیری مجدد انجام می‌گیرد.
+                  </div>
+                </div>
+                <div class="trap-item" style="border-right-color:var(--primary);margin:0;">
+                  <div class="trap-title">گام ۳ | زوم روی «مبنا» در بوم زنده (دقیقه ۱۰ تا ۱۷)</div>
+                  <div class="trap-fix">
+                    بوم زنده زوم می‌کند روی ستون اول: <strong>مبنا: اضطرار بشر به دین</strong>. مدرس توضیح می‌دهد که چرا بشر نه از سر تفنن، بلکه از سر اضطرارِ وجودی و ابدیت به دین نیاز دارد و علم تجربیِ متغیر اساساً در این تراز نیست.
+                  </div>
+                </div>
+                <div class="trap-item" style="border-right-color:var(--accent);margin:0;">
+                  <div class="trap-title">گام ۴ | کشف «اصل» در دل کتاب جدید (دقیقه ۱۷ تا ۲۳)</div>
+                  <div class="trap-fix">
+                    تصویر یک صفحه واقعی از کتاب جدید روی پرده می‌آید. مدرس می‌پرسد: <em>«کجای این درس ردّپای <strong>اصلِ توجه دادن به جامعیت دین در همه ابعاد زندگی</strong> را می‌بینید؟»</em> معلمان خودشان مصداق را پیدا می‌کنند.
+                  </div>
+                </div>
+                <div class="trap-item" style="border-right-color:var(--success);margin:0;">
+                  <div class="trap-title">گام ۵ | رونمایی دراماتیک از «روش» (دقیقه ۲۳ تا ۲۸)</div>
+                  <div class="trap-fix">
+                    حالا بوم زوم‌اوت می‌کند و پیوند کامل نمایان می‌شود: <strong>روش کتاب: عدم استفاده از علوم غربیِ متغیر برای توجیه دین، و اتکا به منبع وحیانی اصیل که ابدیت انسان را تضمین می‌کند.</strong><br />
+                    حالا حتی معلمی که اول جلسه کارت سبز بالا برده بود، با تمام وجود می‌پذیرد که چرا مؤلف چنین تصمیمی گرفته است!
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Old Method Demo -->
+            <div id="demoOldContent" style="display:none;">
+              <div class="callout callout-danger">
+                <strong>نتیجه در سالن:</strong> نگاه کردن به موبایل، مقاومت ذهنی پیشکسوت‌ها و فراموشی ۸۰٪ مطالب تا فردا.
+              </div>
+              <ul class="clean-list" style="margin-top:10px;">
+                <li><strong>اسلاید ۳۲:</strong> عنوان «مبنای سوم: اضطرار بشر به دین» با ۶ خط متن ریز. مدرس ۵ دقیقه سخنرانی می‌کند.</li>
+                <li><strong>اسلاید ۷۸ (یک ساعت بعد):</strong> عنوان «اصل پنجم: جامعیت دین». معلم دیگر یادش نیست این به کدام مبنا وصل بود!</li>
+                <li><strong>اسلاید ۱۲۴ (روز دوم):</strong> عنوان «روش نهم: عدم استفاده از علوم غربی برای توجیه دین». معلم پیشکسوت در ذهنش گارد می‌گیرد: <em>«اینا که از کلاس خبر ندارن، بچه‌ها با علم روز قانع می‌شن!»</em> و چون فرصتی برای تخلیه و تحلیل این تعارض نداشته، با مقاومت سالن را ترک می‌کند.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SECTION 4: ضربان ۹۰ دقیقه (چیدمان دقیق هر جلسه + تایمر)
+             ================================================================ -->
+        <section id="sec-pulse" class="section-view">
+          <!-- Energy Curve SVG -->
+          <div class="card">
+            <span class="section-kicker">طراحی عصبی-شناختی زمان</span>
+            <h2 class="heading-md">منحنی انرژی مخاطب در ۹۰ دقیقه</h2>
+            <p class="text-muted" style="margin-bottom:12px;">
+              مقایسه افت تمرکز در سخنرانی خطی (خط‌چین قرمز) با ضربان ۷ مرحله‌ای قالب منتخب ما (خط سبز-فیروزه‌ای):
+            </p>
+            <div style="width:100%;overflow:hidden;border-radius:12px;background:var(--bg-surface-2);padding:10px;">
+              <svg viewBox="0 0 600 180" width="100%" height="auto" style="display:block;">
+                <!-- Grid lines -->
+                <line x1="35" y1="30" x2="580" y2="30" stroke="var(--border-color)" stroke-dasharray="4"/>
+                <line x1="35" y1="85" x2="580" y2="85" stroke="var(--border-color)" stroke-dasharray="4"/>
+                <line x1="35" y1="140" x2="580" y2="140" stroke="var(--border-color)"/>
+                <!-- Flat lecture decay -->
+                <path d="M 40 40 Q 120 55, 190 115 T 420 132 T 575 135" fill="none" stroke="var(--danger)" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.8"/>
+                <!-- Rhythmic 7-stage pulse -->
+                <path d="M 40 45 C 75 25, 100 32, 130 55 C 165 30, 210 38, 260 52 C 300 22, 340 42, 390 48 C 440 24, 480 35, 520 42 C 545 25, 565 22, 575 25" fill="none" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round"/>
+                <!-- Labels -->
+                <text x="575" y="160" fill="var(--text-muted)" font-size="11" text-anchor="end">دقیقه ۹۰ (بستن اوج)</text>
+                <text x="310" y="160" fill="var(--text-muted)" font-size="11" text-anchor="middle">دقیقه ۴۵ (شوک میانی)</text>
+                <text x="40" y="160" fill="var(--text-muted)" font-size="11" text-anchor="start">دقیقه ۰</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Interactive Workshop Timer -->
+          <div class="timer-box">
+            <div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;">
+              <span class="stage-pill" id="timerStageBadge">مرحله ۱ از ۷</span>
+              <span style="font-size:0.86rem;font-weight:800;" id="timerStageTitle">قلابِ معما و تعارض شناختی</span>
+            </div>
+            <div class="timer-digits" id="timerDisplay">10:00</div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-fill" id="timerProgressBar"></div>
+            </div>
+            <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-primary" id="timerStartBtn" onclick="toggleTimer()">▶ شروع تایمر</button>
+              <button class="btn btn-outline" onclick="resetCurrentStageTimer()">↺ بازنشانی</button>
+              <button class="btn btn-outline" onclick="nextStageTimer()">مرحله بعد ◂</button>
+            </div>
+            <p style="font-size:0.75rem;color:var(--text-muted);margin-top:8px;">
+              روی هر مرحله در لیست زیر کلیک کنید تا زمان همان مرحله در تایمر بارگذاری شود.
+            </p>
+          </div>
+
+          <!-- 7 Stages Accordion -->
+          <div id="pulseStagesList"></div>
+        </section>
+
+        <!-- ================================================================
+             SECTION 5: نقشه راه ۳ روز و ۶ جلسه + برنامه‌ریز شخصی
+             ================================================================ -->
+        <section id="sec-roadmap" class="section-view">
+          <div class="card">
+            <span class="section-kicker">برنامه‌ریزی کلان و شخصی‌سازی</span>
+            <h2 class="heading-md">نقشه راه ۳ روز و ۶ جلسه (با ذخیره‌سازی خودکار)</h2>
+            <p class="text-muted">
+              برای هر روز و جلسه، قالب انرژی مناسب طراحی شده است. در کادرهای زیر می‌توانید دقیقاً <strong>مبنا، اصل، روش و صفحه شاهد</strong> هر ۶ جلسه خودتان را وارد کنید (به صورت خودکار ذخیره می‌شود).
+            </p>
+          </div>
+
+          <div class="segmented cols-3">
+            <button class="seg-btn active" data-day="1" onclick="switchDayTab(1)">روز اول (۱و۲)</button>
+            <button class="seg-btn" data-day="2" onclick="switchDayTab(2)">روز دوم (۳و۴)</button>
+            <button class="seg-btn" data-day="3" onclick="switchDayTab(3)">روز سوم (۵و۶)</button>
+          </div>
+
+          <div id="roadmapDayContent"></div>
+
+          <div class="card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+            <div>
+              <div style="font-weight:800;font-size:0.9rem;">خروجی متنی برنامه ۶ جلسه</div>
+              <div style="font-size:0.76rem;color:var(--text-muted);">کل برنامه ثبت‌شده شما را به صورت متن مرتب کپی می‌کند.</div>
+            </div>
+            <button class="btn btn-primary" onclick="copyFullPlan()">📋 کپی کل برنامه ۶ جلسه</button>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SECTION 6: فراتر از پاورپوینت (جعبه ابزار بصری و صحنه)
+             ================================================================ -->
+        <section id="sec-tools" class="section-view">
+          <div class="card">
+            <span class="section-kicker amber">قانون جراحی ۱۵۰ اسلاید</span>
+            <h2 class="heading-md">چطور ۱۵۰ اسلاید فعلی را بدون شروع از صفر متحول کنیم؟</h2>
+            <p class="text-muted" style="margin-bottom:10px;">
+              نیازی نیست کل زحمت قبلی را دور بریزید! ۱۵۰ اسلاید را با این فرمول ۳ مرحله‌ای جراحی کنید:
+            </p>
+            <ul class="clean-list">
+              <li><strong>گام ۱ (ساخت ۱ نقشه مادر):</strong> کل منظومه کتاب را در یک اسلاید اصلی به شکل نقشه یا ساختمان با ستون‌های «مبنا ← اصل ← روش» بچینید.</li>
+              <li><strong>گام ۲ (تبدیل به ۳۵ تا ۴۵ فریم ادعا-شاهد):</strong> تمام اسلایدهای پرمتن را حذف کنید. هر فریم فقط <strong>یک جمله تیترِ ادعا</strong> + <strong>یک تصویر/اسکن صفحه کتاب یا نمودار</strong> داشته باشد.</li>
+              <li><strong>گام ۳ (انتقال متن‌های طولانی به جزوه PDF):</strong> متن‌های بلند را در یک فایل خلاصه (یا کانال کارگاه) در پایان هر روز به معلمان بدهید تا سر کلاس فقط روی مکاشفه تمرکز کنند.</li>
+            </ul>
+          </div>
+
+          <!-- Tools Guide -->
+          <div class="card">
+            <h2 class="heading-md">جعبه ابزار عملی (سازگار با واقعیت سالن‌های ایران)</h2>
+            <div class="grid-2">
+              <div class="trap-item" style="border-right-color:var(--primary);margin:0;">
+                <div class="trap-title">۱. PowerPoint Summary Zoom + Morph</div>
+                <div class="trap-fix"><strong>بهترین گزینه آفلاین!</strong> بدون نیاز به اینترنت، پاورپوینت معمولی را تبدیل به یک بوم زوم‌شونده شبیه Prezi می‌کند. روی هر ستون مبنا کلیک می‌کنید، زوم می‌شود و دوباره به نقشه کلان برمی‌گردد.</div>
+              </div>
+              <div class="trap-item" style="border-right-color:var(--accent);margin:0;">
+                <div class="trap-title">۲. Miro / Obsidian Canvas</div>
+                <div class="trap-fix">برای ساخت نقشه بی‌نهایت و رسم زنده فلش‌های ارتباطی بین مبنا، اصل و روش روی پرده (Obsidian Canvas کاملاً آفلاین است).</div>
+              </div>
+              <div class="trap-item" style="border-right-color:var(--success);margin:0;">
+                <div class="trap-title">۳. رأی‌گیری ۱۰۰٪ آفلاین (تضمینی)</div>
+                <div class="trap-fix">چاپ یک برگ کارت ۴ وجهی رنگی (سبز: موافق، قرمز: مخالف، زرد: مردد، آبی: نیازمند بحث) برای هر صندلی. یا استفاده از <strong>Plickers</strong> که فقط گوشی مدرس اینترنت/دوربین می‌خواهد!</div>
+              </div>
+              <div class="trap-item" style="border-right-color:#6366f1;margin:0;">
+                <div class="trap-title">۴. رأی‌گیری آنلاین (در صورت نت پایدار)</div>
+                <div class="trap-fix">استفاده از <strong>Mentimeter</strong> یا <strong>Slido</strong> یا یک نظرسنجی فوری در پیام‌رسان بومی کارگاه برای نمایش زنده ابرِ کلمات (Word Cloud) روی پرده.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive 3-Zone Amphitheater Stage Map -->
+          <div class="card">
+            <span class="section-kicker">کارگردانی فضا و زبان بدن</span>
+            <h2 class="heading-md">نقشه تعاملی صحنه آمفی‌تئاتر (روی هر منطقه کلیک کنید)</h2>
+            <p class="text-muted" style="margin-bottom:12px;">
+              به جای میخکوب شدن پشت تریبون، صحنه را به ۳ منطقه معنایی تقسیم کنید (لنگر انداختن فضایی / Spatial Anchoring):
+            </p>
+            <div style="background:var(--bg-surface-2);border-radius:14px;padding:12px;margin-bottom:12px;">
+              <svg viewBox="0 0 600 200" width="100%" height="auto" style="display:block;">
+                <!-- Screen -->
+                <rect x="120" y="10" width="360" height="16" rx="6" fill="var(--border-strong)"/>
+                <text x="300" y="22" fill="var(--text-primary)" font-size="10" font-weight="700" text-anchor="middle">پرده نمایش (بوم زنده)</text>
+
+                <!-- Zone Right (in RTL visually right = x:395..575) -->
+                <rect id="zoneRight" class="stage-zone active-zone" x="395" y="40" width="180" height="82" rx="12" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2" onclick="selectStageZone('right')"/>
+                <text x="485" y="75" fill="var(--primary)" font-size="13" font-weight="800" text-anchor="middle">منطقه راست صحنه</text>
+                <text x="485" y="96" fill="var(--text-secondary)" font-size="10.5" text-anchor="middle">منظومه کتاب جدید و آینده</text>
+
+                <!-- Zone Center -->
+                <rect id="zoneCenter" class="stage-zone" x="210" y="40" width="175" height="82" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" onclick="selectStageZone('center')"/>
+                <text x="297" y="75" fill="var(--accent)" font-size="13" font-weight="800" text-anchor="middle">منطقه مرکز (پل)</text>
+                <text x="297" y="96" fill="var(--text-secondary)" font-size="10.5" text-anchor="middle">مکاشفه و تعامل با سالن</text>
+
+                <!-- Zone Left -->
+                <rect id="zoneLeft" class="stage-zone" x="25" y="40" width="175" height="82" rx="12" fill="var(--danger-soft)" stroke="var(--danger)" stroke-width="2" onclick="selectStageZone('left')"/>
+                <text x="112" y="75" fill="var(--danger)" font-size="13" font-weight="800" text-anchor="middle">منطقه چپ صحنه</text>
+                <text x="112" y="96" fill="var(--text-secondary)" font-size="10.5" text-anchor="middle">کتاب قدیم و طرح مسئله</text>
+
+                <!-- Audience Arc -->
+                <path d="M 40 155 Q 300 130 560 155 L 560 188 Q 300 165 40 188 Z" fill="var(--border-color)" opacity="0.5"/>
+                <text x="300" y="172" fill="var(--text-muted)" font-size="11" font-weight="700" text-anchor="middle">صندلی‌های آمفی‌تئاتر (قدم زدن در راهرو هنگام بحث همتا)</text>
+              </svg>
+            </div>
+            <div id="stageZoneInfo" class="callout callout-primary" style="margin:0;">
+              <strong>منطقه راست صحنه (منظومه کتاب جدید):</strong> هر زمان که می‌خواهید «مبنا، اصل و روش» کتاب جدید را جمع‌بندی و تثبیت کنید، در سمت راست صحنه بایستید. ذهن مخاطبان به‌طور ناخودآگاه این نقطه را به «پاسخ اصیل و ساختار جدید» پیوند می‌زند.
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SECTION 7: مدیریت مخاطب تلفیقی (پیشکسوت + تازه‌کار)
+             ================================================================ -->
+        <section id="sec-audience" class="section-view">
+          <div class="card">
+            <span class="section-kicker">روان‌شناسی سالن تلفیقی</span>
+            <h2 class="heading-md">تبدیل شکاف «۱ سال تا ۲۵ سال سابقه» به هم‌افزایی</h2>
+            <div class="grid-2" style="margin-top:10px;">
+              <div class="trap-item" style="border-right-color:var(--accent);margin:0;">
+                <div class="trap-title">جایگاه پیشکسوت‌ها (۲۰-۲۵ سال)</div>
+                <div class="trap-fix">آن‌ها را به عنوان <strong>«میدان‌دیده‌های کلاس و داوران واقع‌بینی»</strong> تکریم کنید. در بحث‌ها از آن‌ها بپرسید: «با تجربه ۲۰ سالتان، این چالش را چطور در بچه‌ها دیده‌اید؟»</div>
+              </div>
+              <div class="trap-item" style="border-right-color:var(--primary);margin:0;">
+                <div class="trap-title">جایگاه تازه‌کارها (سال اولی‌ها)</div>
+                <div class="trap-fix">آن‌ها را به عنوان <strong>«دیده‌بانان زبان نسل جدید»</strong> وارد میدان کنید. چون به نسل Z نزدیک‌ترند، سؤالات و زبان دانش‌آموزان امروز را عالی لمس می‌کنند.</div>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="heading-md">بانک پاسخ به ۶ چالش و اعتراض سخت سالن</h3>
+          <p class="text-muted" style="margin-bottom:12px;">روی هر اعتراض کلیک کنید تا ریشه روانی، خطای رایج مدرس و پاسخ سقراطیِ حرفه‌ای باز شود:</p>
+          <div id="objectionsList"></div>
+        </section>
+
+        <!-- ================================================================
+             SECTION 8: چک‌لیست اجرای بی‌نقص
+             ================================================================ -->
+        <section id="sec-checklist" class="section-view">
+          <div class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <div>
+                <span class="section-kicker">آمادگی عملیاتی ۱۰۰٪</span>
+                <h2 class="heading-md" style="margin-bottom:2px;">چک‌لیست اجرای بی‌نقص کارگاه</h2>
+              </div>
+              <button class="btn btn-outline" style="min-height:38px;padding:6px 12px;font-size:0.78rem;" onclick="resetChecklist()">↺ بازنشانی تیک‌ها</button>
+            </div>
+            <div class="progress-bar-wrap" style="margin-top:14px;">
+              <div class="progress-bar-fill" id="checklistProgressBar"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:700;color:var(--text-secondary);">
+              <span id="checklistProgressText">۰ از ۱۲ مورد تکمیل شده</span>
+              <span id="checklistPercentText" style="color:var(--primary);">۰٪</span>
+            </div>
+          </div>
+
+          <div id="checklistContainer"></div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- ==================== MOBILE BOTTOM NAV BAR ==================== -->
+    <nav class="bottom-nav" aria-label="ناوبری سریع موبایل">
+      <button class="bottom-nav-btn active" data-target="sec-home" data-title="داشبورد راهبردی">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span>خانه</span>
+      </button>
+      <button class="bottom-nav-btn" data-target="sec-formats" data-title="کالبدشکافی ۶ قالب مدرن">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span>۶ قالب</span>
+      </button>
+      <button class="bottom-nav-btn" data-target="sec-selected" data-title="قالب منتخب طراح">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span>منتخب</span>
+      </button>
+      <button class="bottom-nav-btn" data-target="sec-pulse" data-title="ضربان ۹۰ دقیقه + تایمر">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>ضربان ۹۰</span>
+      </button>
+      <button class="bottom-nav-btn" data-target="sec-tools" data-title="فراتر از پاورپوینت">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
+        <span>ابزارها</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">پیام</div>
+
+  <script>
+    /* ========================================================================
+       DATA DEFINITIONS (RICH PERSIAN CONTENT)
+       ======================================================================== */
+    const FORMATS_DATA = [
+      {
+        id: 1,
+        tags: ['amphitheater', 'interactive'],
+        title: '۱. قالب «کالبدشکافی معکوس و مستندِ پشت‌صحنه»',
+        en: 'Reverse Engineering & Forensic Deconstruction',
+        amphiScore: 9.5,
+        mixedScore: 9.5,
+        mechanism: 'به جای شروع از تئوری و مبانی، کارگاه را با یک تضاد شوکه‌کننده بین کتاب قدیم و جدید یا یک بحران واقعی دانش‌آموز شروع می‌کنید و مثل یک مستندِ کارآگاهی، لایه‌لایه به عقب برمی‌گردید تا معلم خودش کشف کند چه مبنایی پشت این طراحی بوده است.',
+        pros: ['میخکوب‌کنندگی فوق‌العاده از ثانیه اول', 'حذف کامل گارد دفاعی معلمان پیشکسوت', 'تبدیل مفاهیم انتزاعی به مسئله ملموس'],
+        cons: ['نیازمند انتخاب دقیقِ «مثالِ قلاب» برای شروع هر جلسه'],
+        application: 'شروع هر جلسه با نمایش دو صفحه واقعی از کتاب قدیم و جدید و طرح سؤال: «مؤلف چه خطری را دیده که این بخش را زیر و رو کرده؟»'
+      },
+      {
+        id: 2,
+        tags: ['amphitheater', 'interactive'],
+        title: '۲. قالب «آموزش همتا و دیالوگ سقراطیِ آمفی‌تئاتری»',
+        en: 'Peer Instruction (Eric Mazur – Harvard)',
+        amphiScore: 10,
+        mixedScore: 10,
+        mechanism: 'مخصوص سالن‌های آمفی‌تئاتر اختراع شده است: طرح یک دوراهی چالشی ← رأی‌گیری فردی (با کارت رنگی) ← ۳ دقیقه بحث داغ با همکارِ صندلی کناری برای قانع کردن یکدیگر ← رأی‌گیری مجدد ← جمع‌بندی عمیق مدرس.',
+        pros: ['۱۰۰٪ سالن بدون بلند شدن از صندلی درگیر می‌شوند', 'پیشکسوت و تازه‌کار از هم یاد می‌گیرند', 'تثبیت عمیق تغییر نگرش'],
+        cons: ['اگر زمان بحث دونفره کنترل نشود، ممکن است جلسه از زمان عقب بیفتد'],
+        application: 'عالی برای مباحث چالشی مثل «آیا از علوم غربی برای توجیه دین استفاده کنیم یا خیر؟»'
+      },
+      {
+        id: 3,
+        tags: ['amphitheater', 'visual'],
+        title: '۳. قالب «بومِ زنده و نقشه بی‌نهایتِ زوم‌شونده»',
+        en: 'Infinite Zoomable Visual Canvas / Non-Linear Architecture',
+        amphiScore: 9.5,
+        mixedScore: 8.5,
+        mechanism: 'حذف ۱۵۰ اسلاید خطی و جایگزینی آن با «یک نقشه جامع بصری» از کل منظومه کتاب. مدرس روی هر ستون [مبنا ← اصل ← روش] زوم می‌کند و در پایان زوم‌اوت می‌کند تا معلم جایگاه آن تکه را در کل پازل ببیند.',
+        pros: ['فعال‌سازی حافظه فضایی (Dual Coding)', 'مخاطب هرگز در حجم بالای مطالب گم نمی‌شود', 'حس مدرن و حرفه‌ای بودن ارائه'],
+        cons: ['نیازمند طراحی تمیز اولیه در PowerPoint Zoom یا Miro'],
+        application: 'نمایش کل ساختار عمودی شما (مبنا ← اصل ← روش) به شکل یک بنای معماری یکپارچه در تمام ۶ جلسه.'
+      },
+      {
+        id: 4,
+        tags: ['interactive'],
+        title: '۴. قالب «طراحی از انتهای کلاس – مدل 4C شارون بومن»',
+        en: 'Training from the Back of the Room (4Cs Brain-Based Model)',
+        amphiScore: 8.5,
+        mixedScore: 8.5,
+        mechanism: 'مبتنی بر علم مغز بزرگسالان: هر بلوک آموزشی شامل ۴ گام است: اتصال (Connection)، مفهوم‌سازی کوتاه حداکثر ۱۲ دقیقه‌ای (Concept)، تمرین ملموس (Concrete Practice) و جمع‌بندی توسط خود مخاطب (Conclusion).',
+        pros: ['جلوگیری قطعی از خواب‌آلودگی در کارگاه ۹ ساعته', 'قانون طلایی: مغز بیش از ۱۵ دقیقه سخنرانی را جذب نمی‌کند'],
+        cons: ['در آمفی‌تئاتر باید بخش «تمرین ملموس» را به شکل دونفره روی صندلی تطبیق داد'],
+        application: 'تنظیم ضربان ۹۰ دقیقه‌ای هر جلسه به صورت بلوک‌های کوتاه ۱۲ تا ۱۵ دقیقه‌ای.'
+      },
+      {
+        id: 5,
+        tags: ['amphitheater', 'interactive'],
+        title: '۵. قالب «ساختارهای رهایی‌بخشِ مقیاس‌آمفی‌تئاتر»',
+        en: 'Amphitheater Liberating Structures (1-2-All, Wicked Questions)',
+        amphiScore: 9,
+        mixedScore: 9,
+        mechanism: 'پروتکل‌های کوتاه و دقیق مثل «۱-۲-همه» (۱ دقیقه فکر فردی، ۲ دقیقه با بغل‌دستی، ۳ دقیقه اشتراک با سالن) یا «سؤالات شرورانه» (طرح هم‌زمان دو دغدغه متضاد معلمان).',
+        pros: ['میکروفون در اختیار ۲-۳ نفرِ همیشگی سالن قفل نمی‌شود', 'صدای معلمان کم‌حرف و تازه‌کار هم شنیده می‌شود'],
+        cons: ['نیازمند مدیریت قاطع زمان توسط مدرس با زنگ یا تایمر'],
+        application: 'بسیار کارآمد برای شروع روز دوم و سوم جهت شکستن یخ سالن و مرور مباحث روز قبل.'
+      },
+      {
+        id: 6,
+        tags: ['amphitheater', 'visual'],
+        title: '۶. قالب «روایتِ سینمایی و الگوی ادعا-شاهد»',
+        en: 'Cinematic 18-Min Narrative Arc + Assertion-Evidence Framework',
+        amphiScore: 9.5,
+        mixedScore: 8,
+        mechanism: 'مرگِ اسلایدهای بولت‌پوینتی! در الگوی مایکل الی (Assertion-Evidence)، بالای هر اسلاید فقط یک جمله کوتاه و قاطع (ادعا) نوشته می‌شود و بدنه اسلاید صرفاً یک تصویر، نمودار یا اسکن صفحه کتاب (شاهد) است.',
+        pros: ['کاهش ۵۰٪ خستگی چشم و مغز مخاطب', 'افزایش شدید اقتدار و تسلط بصری مدرس'],
+        cons: ['به تنهایی تعاملی نیست و باید با آموزش همتا ترکیب شود'],
+        application: 'جراحی ۱۵۰ اسلاید فعلی شما به ۳۵-۴۵ فریم بسیار شیک، کم‌متن و اثرگذار.'
+      }
+    ];
+
+    const PULSE_STAGES = [
+      { min: 10, range: '۰ تا ۱۰', title: 'قلابِ معما و تعارض شناختی', goal: 'شکستن حالت تماشاچی و ایجاد عطش ذهنی', instructor: 'طرح یک شبهه واقعی دانش‌آموز یا تضاد کتاب قدیم و جدید روی پرده و گرفتن رأی اول با کارت رنگی.', audience: 'فکر کردن، انتخاب کارت رنگی و دیدن دوپارگی سالن.', tool: 'کارت‌های رنگی ۴ وجهی + ۱ اسلاید معما' },
+      { min: 12, range: '۱۰ تا ۲۲', title: 'آموزش همتا (بحث دونفره روی صندلی)', goal: 'تخلیه مقاومت ذهنی و درگیر کردن ۱۰۰٪ سالن', instructor: 'اعلام ۳ دقیقه بحث با بغل‌دستی، قدم زدن در راهرو برای شنیدن نظرات، سپس رأی‌گیری مجدد.', audience: 'دفاع از نظر خود و شنیدن استدلال همکار (تازه‌کار + پیشکسوت).', tool: 'تایمر روی پرده + میکروفون بی‌سیم' },
+      { min: 18, range: '۲۲ تا ۴۰', title: 'مکاشفه «مبنا» روی بوم زنده', goal: 'انتقال عمیق جهان‌بینی و ریشه تغییر', instructor: 'زوم کردن روی ستون «مبنا» در بوم زنده و تبیین دقیق و مستدل آن (حداکثر ۱۵ دقیقه پیوسته).', audience: 'یادداشت‌برداری کلیدواژه‌ها و دیدن پیوند با بحث قبلی.', tool: 'بوم زوم‌شونده (PowerPoint Zoom)' },
+      { min: 12, range: '۴۰ تا ۵۲', title: 'شوک میانی: شکار «اصل» در کتاب واقعی', goal: 'جلوگیری از افت انرژی دقیقه ۴۵ و ملموس‌سازی', instructor: 'نمایش اسکن ۲ صفحه واقعی از کتاب جدید و چالش: «اصل استخراج‌شده از این مبنا دقیقاً کجای این صفحه پنهان شده؟»', audience: 'جست‌وجو در کتاب یا روی پرده و اعلام یافته‌ها.', tool: 'اسکن باکیفیت صفحات کتاب جدید' },
+      { min: 16, range: '۵۲ تا ۶۸', title: 'رونمایی از «روش» و مقایسه راهبردی', goal: 'تثبیت زنجیره کامل [مبنا ← اصل ← روش]', instructor: 'نمایش چرایی انتخاب این روش تربیتی توسط مؤلف و بررسی پیامدهای روش جایگزین.', audience: 'درک منطق پشت‌صحنه و رسیدن به لحظه «آها!».', tool: 'فریم‌های ادعا-شاهد' },
+      { min: 12, range: '۶۸ تا ۸۰', title: 'چالش زنده و پاسخ سقراطی به اعتراضات', goal: 'خنثی‌سازی ابهامات و دغدغه‌های کف میدان', instructor: 'دریافت ۲-۳ سؤال چالشی از سالن (یا کارت سؤال) و پاسخ‌گویی بدون لغزش به «روش تدریس».', audience: 'طرح دغدغه‌های واقعی و شنیدن پاسخ مستدل.', tool: 'میکروفون سالن' },
+      { min: 10, range: '۸۰ تا ۹۰', title: 'زوم‌اوت کلان و بستنِ طلایی', goal: 'حک شدن نقشه در حافظه بلندمدت', instructor: 'زوم‌اوت به نقشه کلان، مرور یک‌جمله‌ای کل جلسه و طرح یک «سؤال باز» برای جلسه بعد.', audience: 'ثبت یک جمله طلایی که امروز ذهنش را تغییر داد.', tool: 'نمای کلان بوم زنده' }
+    ];
+
+    const ROADMAP_DAYS = {
+      1: {
+        theme: 'روز اول: شکستنِ پوسته، خنثی‌سازی مقاومت و ترسیمِ نقشه کلان',
+        sessions: [
+          { id: 's1', num: 'جلسه ۱ (صبح روز اول)', focus: 'چراییِ انقلاب کتب دینی (از ۱۴۰۱ تا اجرا) + قرارداد ذهنی کارگاه + اولین زنجیره مبنا←اصل←روش', energy: 'قالب پیشنهادی: مستندِ پشت‌صحنه + رأی‌گیری با کارت رنگی' },
+          { id: 's2', num: 'جلسه ۲ (ظهر روز اول)', focus: 'تثبیت الگوی عمودی و پیوند مبانی هستی‌شناختی با ساختار کتاب جدید', energy: 'قالب پیشنهادی: بوم زنده زوم‌شونده + شکار مصداق در کتاب' }
+        ]
+      },
+      2: {
+        theme: 'روز دوم: اوجِ عمق‌بخشی و عبور هوشمندانه از «دره خستگی»',
+        sessions: [
+          { id: 's3', num: 'جلسه ۳ (صبح روز دوم)', focus: 'مباحث عمیق‌تر (مثل مثال اضطرار بشر به دین، جامعیت و منبع وحیانی)', energy: 'قالب پیشنهادی: آموزش همتای مازور (دوپاره‌سازی هدفمند سالن)' },
+          { id: 's4', num: 'جلسه ۴ (ظهر روز دوم — نقطه خطر خستگی!)', focus: 'عبور از سنگین‌ترین ساعت کل کارگاه با بالاترین سطح تعامل', energy: '⚡ قالب ویژه ضدخستگی: مناظره صحنه‌ای (Fishbowl) با حضور ۲ پیشکسوت و ۲ تازه‌کار روی سن!' }
+        ]
+      },
+      3: {
+        theme: 'روز سوم: همگرایی، حل تعارضات و مالکیت ذهنیت معلم',
+        sessions: [
+          { id: 's5', num: 'جلسه ۵ (صبح روز سوم)', focus: 'تکمیل آخرین ستون‌های [مبنا ← اصل ← روش] و اتصال تمام پایه‌های هفتم تا نهم', energy: 'قالب پیشنهادی: ساختارهای رهایی‌بخش (۱-۲-همه) + تحلیل تطبیقی' },
+          { id: 's6', num: 'جلسه ۶ (اختتامیه روز سوم)', focus: 'زوم‌اوت نهایی روی کل کاخ کتاب، جمع‌بندی تعارضات و میثاق ذهنی معلمان', energy: 'قالب پیشنهادی: گالری جمع‌بندی + روایت سینمایی اختتامیه' }
+        ]
+      }
+    };
+
+    const OBJECTIONS_DATA = [
+      {
+        q: '«ما ۲۵ ساله درس دادیم، مگه کتاب قبلی چه مشکلی داشت که کن‌فیکونش کردید؟»',
+        root: 'احساس نادیده گرفته شدن زحمات گذشته و تهدید هویت حرفه‌ای.',
+        wrong: '«کتاب قبلی قدیمی و ناکارآمد بود و اصلاً به درد این نسل نمی‌خورد.» (باعث گارد قطعی می‌شود)',
+        right: '«کتاب قبلی در زمان خودش و برای نسل خودش بسیار ارزشمند بود و شما با آن نسل‌ها تربیت کردید. اما آیا دانش‌آموز امروز با دانش‌آموز ۲۰ سال پیش یکی است؟ کتاب جدید نفی گذشته نیست، تجهیز شما برای میدان جدید است.»'
+      },
+      {
+        q: '«اینا خیلی تئوری و قشنگه، ولی به ما بگید سر کلاس دقیقاً چطوری درس بدیم؟»',
+        root: 'نیاز فوری معلم به ابزار عملی و نگرانی از مدیریت کلاس.',
+        wrong: 'وارد شدن به آموزش روش تدریس و از دست دادن نقشه کارگاه.',
+        right: '«دقیقاً به همین خاطر اینجاییم! شما به عنوان معلم، استادِ روش تدریس هستید؛ اما اگر نقشه مهندس معمار را ندانید، ممکن است بهترین تکنیک را در جای اشتباه بزنید. ما اینجا نقشه را به شما می‌دهیم تا خودتان بهترین روش را خلق کنید.»'
+      },
+      {
+        q: '«بچه‌های نسل Z دیگه با منبع وحیانی قانع نمی‌شن، علم غربی و پژوهش‌های روز براشون جذاب‌تره!»',
+        root: 'تجربه واقعی معلم از چالش‌های کلاس و باور به جذابیت سطحی علم تجربی.',
+        wrong: 'محکوم کردن معلم به غرب‌زدگی یا پاسخ صرفاً شعاری.',
+        right: '«سؤال بسیار دقیقی است! فرض کنید امروز با یک پژوهش غربی فایده روزه را ثابت کردید و ۲ سال بعد پژوهش جدیدی آن را رد کرد؛ آن وقت با ایمان دانش‌آموز چه می‌کنید؟ کتاب جدید نمی‌گوید از عقل استفاده نکنیم؛ می‌گوید تکیه‌گاه اصلی باید منبع ثابت و ابدی باشد.»'
+      },
+      {
+        q: '«حجم کتاب و عمق این مفاهیم با ساعت کم کلاس دینی اصلاً نمی‌خونه!»',
+        root: 'فشار واقعی تقویم آموزشی و نگرانی از تمام نشدن کتاب.',
+        wrong: 'انکار مشکل یا گفتن اینکه «حالا یه جوری جمعش کنید».',
+        right: '«کاملاً حق دارید، وقت کلاس محدود است. اتفاقاً وقتی مبنا و اصلِ هر درس را بشناسید، می‌فهمید کدام بخش قلبِ درس است و کدام بخش حاشیه؛ دیگر مجبور نیستید تمام پاراگراف‌ها را با وزن یکسان تدریس کنید.»'
+      },
+      {
+        q: '«از ۱۴۰۱ تا الان همش آزمایشی بوده، مطمئنید سال دیگه دوباره کتاب رو عوض نمی‌کنن؟»',
+        root: 'بی‌اعتمادی به ثبات سیاست‌های آموزشی و خستگی از تغییرات مداوم.',
+        wrong: 'وعده مطلق دادن یا بی‌توجهی به این دغدغه.',
+        right: '«دقیقاً به خاطر جلوگیری از خطا، این کتاب مسیر تدریجیِ چند معلم ← ۷ استان ← ۱۵ استان ← سراسری را طی کرده تا پخته شود. اما مهم‌تر از جلد کتاب، همین مبانی و اصولی است که امروز می‌بینید؛ این مبانی ستون فقرات دائمی تعلیم و تربیت دینی است.»'
+      },
+      {
+        q: '«بچه‌های امروز اصلاً کتاب نمی‌خونن، این ظرافت‌های طراحی رو مگه متوجه می‌شن؟»',
+        root: 'ناامیدی از سطح مطالعه دانش‌آموزان.',
+        wrong: 'تأیید ناامیدی یا موعظه درباره امیدواری.',
+        right: '«دانش‌آموز قرار نیست اسمِ "مبنا و اصل" را حفظ کند؛ قرار است اثرش را در لحن، ساختار و پیوستگی درس حس کند. مثل ساختمانی که ساکنانش محاسبات مهندسی را نمی‌خوانند، اما در امنیت و زیبایی آن نفس می‌کشند.»'
+      }
+    ];
+
+    const CHECKLIST_DATA = [
+      {
+        cat: '۴۸ ساعت قبل از کارگاه',
+        items: [
+          'جراحی ۱۵۰ اسلاید و تبدیل به ۱ بوم زوم‌شونده + فریم‌های ادعا-شاهد',
+          'چاپ کارت‌های رنگی ۴ وجهی (سبز، قرمز، زرد، آبی) به تعداد کل معلمان',
+          'تهیه فایل PDF خلاصه مبانی برای ارسال در پایان هر روز',
+          'تست کامل فایل ارائه روی لپ‌تاپ اصلی و تهیه نسخه پشتیبان روی فلش'
+        ]
+      },
+      {
+        cat: 'یک ساعت قبل در سالن آمفی‌تئاتر',
+        items: [
+          'تست پروژکتور، خوانایی فونت‌ها از آخرین ردیف آمفی‌تئاتر و نور سالن',
+          'تست میکروفون یقه‌ای/هدست (برای آزادی دست‌ها و قدم زدن در راهرو)',
+          'تست کلیکر (پوینتر) و تنظیم ۳ منطقه صحنه (چپ، مرکز، راست)',
+          'قرار دادن کارت‌های رنگی روی تک‌تک صندلی‌ها قبل از ورود معلمان'
+        ]
+      },
+      {
+        cat: 'حین اجرا و میان جلسات',
+        items: [
+          'اعلام شفاف «قرارداد ذهنی» در ۱۰ دقیقه اول (تبیین مبانی، نه روش تدریس)',
+          'رعایت سخت‌گیرانه قانون ۱۵ دقیقه (هیچ سخنرانی بدون تعامل بیش از ۱۵ دقیقه نباشد)',
+          'اجرای قالب ویژه مناظره صحنه‌ای در جلسه ۴ (ظهر روز دوم) برای شکستن خستگی',
+          'ثبت سؤالات بی‌پاسخ روی پارکینگ سؤالات و جمع‌بندی آن‌ها در جلسه آخر'
+        ]
+      }
+    ];
+
+    /* ========================================================================
+       APP STATE & NAVIGATION
+       ======================================================================== */
+    const sidebar = document.getElementById('rightSidebar');
+    const backdrop = document.getElementById('sidebarBackdrop');
+    const topbarTitle = document.getElementById('topbarTitle');
+
+    function openSidebar() {
+      sidebar.classList.add('open');
+      backdrop.classList.add('open');
+    }
+
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      backdrop.classList.remove('open');
+    }
+
+    document.getElementById('hamburgerBtn').addEventListener('click', openSidebar);
+    document.getElementById('sidebarCloseBtn').addEventListener('click', closeSidebar);
+    backdrop.addEventListener('click', closeSidebar);
+
+    function navigateTo(sectionId, customTitle) {
+      document.querySelectorAll('.section-view').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById(sectionId);
+      if (target) target.classList.add('active');
+
+      // Update sidebar active
+      let titleText = customTitle || '';
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        const isMatch = btn.dataset.target === sectionId;
+        btn.classList.toggle('active', isMatch);
+        if (isMatch && !titleText) titleText = btn.dataset.title;
+      });
+
+      // Update bottom nav active
+      document.querySelectorAll('.bottom-nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.target === sectionId);
+      });
+
+      if (titleText) topbarTitle.textContent = titleText;
+      closeSidebar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.nav-item, .bottom-nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => navigateTo(btn.dataset.target, btn.dataset.title));
+    });
+
+    /* ========================================================================
+       THEME MANAGEMENT (LIGHT / DARK)
+       ======================================================================== */
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('workshop_theme', theme);
+      const isDark = theme === 'dark';
+      document.getElementById('themeIconSun').style.display = isDark ? 'block' : 'none';
+      document.getElementById('themeIconMoon').style.display = isDark ? 'none' : 'block';
+      document.getElementById('sidebarThemeLabel').textContent = isDark ? 'حالت تم تاریک' : 'حالت تم روشن';
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'light';
+      applyTheme(current === 'light' ? 'dark' : 'light');
+    }
+
+    document.getElementById('topbarThemeBtn').addEventListener('click', toggleTheme);
+    document.getElementById('sidebarThemeBtn').addEventListener('click', toggleTheme);
+
+    /* ========================================================================
+       TOAST NOTIFICATION
+       ======================================================================== */
+    let toastTimeout;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    /* ========================================================================
+       SECTION 2: RENDER 6 FORMATS & FILTERS
+       ======================================================================== */
+    function renderFormats(filter = 'all') {
+      const container = document.getElementById('formatsList');
+      const filtered = filter === 'all' ? FORMATS_DATA : FORMATS_DATA.filter(f => f.tags.includes(filter));
+      container.innerHTML = filtered.map((f, idx) => `
+        <div class="acc-card ${idx === 0 ? 'open' : ''}">
+          <button class="acc-trigger" onclick="this.parentElement.classList.toggle('open')">
+            <div>
+              <div style="font-weight:800;font-size:0.95rem;color:var(--text-primary);">${f.title}</div>
+              <div style="font-size:0.74rem;color:var(--primary);font-weight:600;margin-top:2px;">${f.en}</div>
+            </div>
+            <span class="acc-chevron">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </button>
+          <div class="acc-body">
+            <p class="text-muted" style="margin-bottom:12px;"><strong>فلسفه و مکانیزم:</strong> ${f.mechanism}</p>
+            <div class="score-row">
+              <span class="score-label">سازگاری آمفی‌تئاتر</span>
+              <div class="score-track"><div class="score-fill" style="width:${f.amphiScore * 10}%"></div></div>
+              <span class="score-num">${f.amphiScore}/۱۰</span>
+            </div>
+            <div class="score-row" style="margin-bottom:12px;">
+              <span class="score-label">اثر بر مخاطب تلفیقی</span>
+              <div class="score-track"><div class="score-fill" style="width:${f.mixedScore * 10}%"></div></div>
+              <span class="score-num">${f.mixedScore}/۱۰</span>
+            </div>
+            <div class="callout callout-success">
+              <strong>مزایا:</strong> ${f.pros.join(' • ')}
+            </div>
+            <div class="callout callout-danger">
+              <strong>نقطه خطر:</strong> ${f.cons.join(' • ')}
+            </div>
+            <div class="callout callout-primary" style="margin-bottom:0;">
+              <strong>کاربرد دقیق در کارگاه شما:</strong> ${f.application}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('formatFilters').addEventListener('click', (e) => {
+      if (!e.target.classList.contains('chip-btn')) return;
+      document.querySelectorAll('#formatFilters .chip-btn').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      renderFormats(e.target.dataset.filter);
+    });
+
+    /* ========================================================================
+       SECTION 3: DEMO TOGGLE
+       ======================================================================== */
+    function switchDemo(mode) {
+      document.getElementById('demoBtnNew').classList.toggle('active', mode === 'new');
+      document.getElementById('demoBtnOld').classList.toggle('active', mode === 'old');
+      document.getElementById('demoNewContent').style.display = mode === 'new' ? 'block' : 'none';
+      document.getElementById('demoOldContent').style.display = mode === 'old' ? 'block' : 'none';
+    }
+
+    /* ========================================================================
+       SECTION 4: 90-MINUTE PULSE & INTERACTIVE TIMER
+       ======================================================================== */
+    let currentStageIdx = 0;
+    let remainingSec = PULSE_STAGES[0].min * 60;
+    let timerInterval = null;
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      const st = PULSE_STAGES[currentStageIdx];
+      document.getElementById('timerStageBadge').textContent = `مرحله ${currentStageIdx + 1} از ۷ (دقیقه ${st.range})`;
+      document.getElementById('timerStageTitle').textContent = st.title;
+      document.getElementById('timerDisplay').textContent = formatTime(remainingSec);
+      const total = st.min * 60;
+      const pct = ((total - remainingSec) / total) * 100;
+      document.getElementById('timerProgressBar').style.width = `${pct}%`;
+    }
+
+    function selectTimerStage(idx) {
+      stopTimer();
+      currentStageIdx = idx;
+      remainingSec = PULSE_STAGES[idx].min * 60;
+      updateTimerUI();
+      showToast(`تایمر روی مرحله ${idx + 1} تنظیم شد`);
+    }
+
+    function toggleTimer() {
+      if (timerInterval) {
+        stopTimer();
+      } else {
+        document.getElementById('timerStartBtn').textContent = '⏸ توقف موقت';
+        timerInterval = setInterval(() => {
+          if (remainingSec > 0) {
+            remainingSec--;
+            updateTimerUI();
+          } else {
+            stopTimer();
+            showToast(`زمان مرحله ${currentStageIdx + 1} به پایان رسید!`);
+          }
+        }, 1000);
+      }
+    }
+
+    function stopTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      document.getElementById('timerStartBtn').textContent = '▶ شروع تایمر';
+    }
+
+    function resetCurrentStageTimer() {
+      stopTimer();
+      remainingSec = PULSE_STAGES[currentStageIdx].min * 60;
+      updateTimerUI();
+    }
+
+    function nextStageTimer() {
+      const next = (currentStageIdx + 1) % PULSE_STAGES.length;
+      selectTimerStage(next);
+    }
+
+    function renderPulseStages() {
+      const container = document.getElementById('pulseStagesList');
+      container.innerHTML = PULSE_STAGES.map((st, idx) => `
+        <div class="acc-card ${idx === 0 ? 'open' : ''}">
+          <button class="acc-trigger" onclick="this.parentElement.classList.toggle('open')">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="stage-pill">${st.range}</span>
+              <span style="font-weight:800;font-size:0.9rem;">${st.title}</span>
+            </div>
+            <span class="acc-chevron">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </button>
+          <div class="acc-body">
+            <ul class="clean-list" style="margin-bottom:12px;">
+              <li><strong>هدف آموزشی:</strong> ${st.goal}</li>
+              <li><strong>نقش مدرس:</strong> ${st.instructor}</li>
+              <li><strong>نقش مخاطب:</strong> ${st.audience}</li>
+              <li><strong>ابزار لازم:</strong> ${st.tool}</li>
+            </ul>
+            <button class="btn btn-outline" style="min-height:38px;padding:6px 12px;font-size:0.8rem;" onclick="selectTimerStage(${idx})">⏱ بارگذاری در تایمر (${st.min} دقیقه)</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ========================================================================
+       SECTION 5: 3-DAY ROADMAP & PERSONAL PLANNER (LOCALSTORAGE)
+       ======================================================================== */
+    let activeDay = 1;
+    let plannerData = JSON.parse(localStorage.getItem('workshop_planner_v1') || '{}');
+
+    // Pre-fill Session 3 with user's exact example if empty
+    if (!plannerData.s3) {
+      plannerData.s3 = {
+        mabna: 'اضطرار بشر به دین',
+        asl: 'توجه دادن به جامعیت دین در همه ابعاد زندگی',
+        ravesh: 'عدم استفاده از علوم غربیِ متغیر برای توجیه دین، و اتکا به منبع وحیانی اصیل که ابدیت انسان را تضمین می‌کند',
+        page: 'درس مرتبط در پایه هشتم / نهم'
+      };
+    }
+
+    function savePlannerField(sessionId, field, value) {
+      if (!plannerData[sessionId]) plannerData[sessionId] = {};
+      plannerData[sessionId][field] = value;
+      localStorage.setItem('workshop_planner_v1', JSON.stringify(plannerData));
+    }
+
+    function switchDayTab(day) {
+      activeDay = day;
+      document.querySelectorAll('#sec-roadmap .seg-btn').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.day) === day);
+      });
+      renderRoadmapDay();
+    }
+
+    function renderRoadmapDay() {
+      const info = ROADMAP_DAYS[activeDay];
+      const container = document.getElementById('roadmapDayContent');
+      container.innerHTML = `
+        <div class="callout callout-primary" style="margin-bottom:14px;">
+          <strong>${info.theme}</strong>
+        </div>
+        ${info.sessions.map(s => {
+          const saved = plannerData[s.id] || {};
+          return `
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+                <h3 style="font-size:0.98rem;font-weight:800;color:var(--primary);">${s.num}</h3>
+                <span class="spec-pill">۹۰ دقیقه</span>
+              </div>
+              <p class="text-muted" style="margin-bottom:6px;"><strong>محور جلسه:</strong> ${s.focus}</p>
+              <p style="font-size:0.8rem;font-weight:700;color:var(--accent);margin-bottom:14px;">${s.energy}</p>
+
+              <div class="form-group">
+                <label class="form-label">مبنای محوری این جلسه:</label>
+                <input class="form-input" type="text" placeholder="مثلاً: اضطرار بشر به دین" value="${saved.mabna || ''}" oninput="savePlannerField('${s.id}','mabna',this.value)" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">اصل استخراج‌شده:</label>
+                <input class="form-input" type="text" placeholder="مثلاً: توجه دادن به جامعیت دین..." value="${saved.asl || ''}" oninput="savePlannerField('${s.id}','asl',this.value)" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">روش تربیتی کتاب:</label>
+                <input class="form-input" type="text" placeholder="مثلاً: اتکا به منبع وحیانی اصیل..." value="${saved.ravesh || ''}" oninput="savePlannerField('${s.id}','ravesh',this.value)" />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label">صفحه یا درسِ شاهد در کتاب جدید:</label>
+                <input class="form-input" type="text" placeholder="مثلاً: پایه هفتم، درس ۴، صفحه ۳۸" value="${saved.page || ''}" oninput="savePlannerField('${s.id}','page',this.value)" />
+              </div>
+            </div>
+          `;
+        }).join('')}
+      `;
+    }
+
+    function copyFullPlan() {
+      let text = 'برنامه جامع کارگاه ۶ جلسه‌ای مبانی، اصول و روش‌های کتب دینی جدید\n========================================\n';
+      [1, 2, 3].forEach(d => {
+        text += `\n${ROADMAP_DAYS[d].theme}\n`;
+        ROADMAP_DAYS[d].sessions.forEach(s => {
+          const sv = plannerData[s.id] || {};
+          text += `\n• ${s.num}\n  - مبنا: ${sv.mabna || 'ثبت نشده'}\n  - اصل: ${sv.asl || 'ثبت نشده'}\n  - روش: ${sv.ravesh || 'ثبت نشده'}\n  - شاهد کتاب: ${sv.page || 'ثبت نشده'}\n`;
+        });
+      });
+
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('کل برنامه ۶ جلسه در حافظه کپی شد!');
+      } catch (e) {
+        showToast('خطا در کپی کردن متن');
+      }
+      document.body.removeChild(ta);
+    }
+
+    /* ========================================================================
+       SECTION 6: STAGE ZONE INTERACTIVE MAP
+       ======================================================================== */
+    const STAGE_INFO = {
+      right: '<strong>منطقه راست صحنه (منظومه کتاب جدید):</strong> هر زمان که می‌خواهید «مبنا، اصل و روش» کتاب جدید را جمع‌بندی و تثبیت کنید، در سمت راست صحنه بایستید. ذهن مخاطبان به‌طور ناخودآگاه این نقطه را به «پاسخ اصیل و ساختار جدید» پیوند می‌زند.',
+      center: '<strong>منطقه مرکز (پلِ مکاشفه و تعامل):</strong> نقطه طلایی برای پرسیدن سؤالات چالشی، اعلام رأی‌گیری با کارت رنگی و دعوت به بحث دونفره. هنگام بحث همتا، از سن پایین بیایید و در راهرو قدم بزنید تا دیوار آمفی‌تئاتر بشکند.',
+      left: '<strong>منطقه چپ صحنه (کتاب قدیم و طرح مسئله):</strong> هر زمان که می‌خواهید شبهه دانش‌آموز، نقد یا محدودیت ساختار قدیم را مطرح کنید، به سمت چپ بروید. این جابه‌جایی فیزیکی باعث می‌شود مخاطب احساس کند شما «مسئله» را از «راه‌حل» جدا کرده‌اید.'
+    };
+
+    function selectStageZone(zone) {
+      ['zoneRight', 'zoneCenter', 'zoneLeft'].forEach(id => document.getElementById(id).classList.remove('active-zone'));
+      const map = { right: 'zoneRight', center: 'zoneCenter', left: 'zoneLeft' };
+      document.getElementById(map[zone]).classList.add('active-zone');
+      document.getElementById('stageZoneInfo').innerHTML = STAGE_INFO[zone];
+    }
+
+    /* ========================================================================
+       SECTION 7: OBJECTIONS BANK
+       ======================================================================== */
+    function renderObjections() {
+      const container = document.getElementById('objectionsList');
+      container.innerHTML = OBJECTIONS_DATA.map((item, idx) => `
+        <div class="acc-card ${idx === 0 ? 'open' : ''}">
+          <button class="acc-trigger" onclick="this.parentElement.classList.toggle('open')">
+            <div style="font-weight:800;font-size:0.9rem;color:var(--text-primary);">${item.q}</div>
+            <span class="acc-chevron">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </button>
+          <div class="acc-body">
+            <p class="text-muted" style="margin-bottom:10px;"><strong>۱. ریشه روانی اعتراض:</strong> ${item.root}</p>
+            <div class="callout callout-danger">
+              <strong>۲. خطای رایج مدرس (این را نگویید!):</strong> ${item.wrong}
+            </div>
+            <div class="callout callout-success" style="margin-bottom:0;">
+              <strong>۳. پاسخ سقراطی و حرفه‌ای (این را بگویید):</strong> ${item.right}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ========================================================================
+       SECTION 8: INTERACTIVE CHECKLIST (LOCALSTORAGE)
+       ======================================================================== */
+    let checkedMap = JSON.parse(localStorage.getItem('workshop_checklist_v1') || '{}');
+
+    function toggleCheckItem(key) {
+      checkedMap[key] = !checkedMap[key];
+      localStorage.setItem('workshop_checklist_v1', JSON.stringify(checkedMap));
+      renderChecklist();
+    }
+
+    function resetChecklist() {
+      checkedMap = {};
+      localStorage.setItem('workshop_checklist_v1', JSON.stringify(checkedMap));
+      renderChecklist();
+      showToast('چک‌لیست بازنشانی شد');
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklistContainer');
+      let total = 0;
+      let done = 0;
+
+      container.innerHTML = CHECKLIST_DATA.map((group, gIdx) => {
+        const itemsHtml = group.items.map((txt, iIdx) => {
+          const key = `c_${gIdx}_${iIdx}`;
+          total++;
+          const isChecked = !!checkedMap[key];
+          if (isChecked) done++;
+          return `
+            <div class="check-item ${isChecked ? 'checked' : ''}" onclick="toggleCheckItem('${key}')">
+              <span class="check-box">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span class="check-text" style="font-size:0.86rem;font-weight:600;">${txt}</span>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="card">
+            <h3 class="heading-md" style="font-size:0.95rem;color:var(--primary);">${group.cat}</h3>
+            ${itemsHtml}
+          </div>
+        `;
+      }).join('');
+
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('checklistProgressBar').style.width = `${pct}%`;
+      document.getElementById('checklistProgressText').textContent = `${done} از ${total} مورد تکمیل شده`;
+      document.getElementById('checklistPercentText').textContent = `${pct}٪`;
+      document.getElementById('sidebarCheckCount').textContent = `${pct}٪`;
+    }
+
+    /* ========================================================================
+       INITIALIZATION
+       ======================================================================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedTheme = localStorage.getItem('workshop_theme') || 'light';
+      applyTheme(savedTheme);
+      renderFormats('all');
+      renderPulseStages();
+      updateTimerUI();
+      renderRoadmapDay();
+      renderObjections();
+      renderChecklist();
+    });
+  </script>
+</body>
+</html>
